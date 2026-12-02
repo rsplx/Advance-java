@@ -12,10 +12,8 @@ public class PetAdoptionUpdate {
 		Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
 
 		Statement stmt = conn.createStatement();
-		
-		int i = stmt.executeUpdate("update pet set status='adopted' where id=6");
-		
-	
+
+		int i = stmt.executeUpdate("UPDATE pet SET adoptionstatus = 'adopted' WHERE id = 6;");
 
 	}
 }
