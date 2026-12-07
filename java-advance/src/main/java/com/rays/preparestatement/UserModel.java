@@ -46,4 +46,33 @@ public class UserModel {
 
 	}
 
+	public void delete(int id) throws ClassNotFoundException, SQLException {
+
+		Connection conn = null;
+
+		try {
+
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/rays", "root", "root");
+			conn.setAutoCommit(false);
+
+			PreparedStatement pstmt = conn.prepareStatement("delete from user1 where id=?");
+
+			pstmt.setInt(1, id);
+
+			int i = pstmt.executeUpdate();
+
+			conn.commit();
+			System.out.println("record deleted successfully");
+
+		} catch (SQLException e) {
+			conn.rollback();
+			e.printStackTrace();
+
+		} finally {
+			conn.close();
+		}
+
+	}
+
 }

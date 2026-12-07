@@ -8,7 +8,7 @@ public class TestUserModel {
 
 		UserBean bean = new UserBean();
 
-		bean.setId(13);
+		bean.setId(16);
 		bean.setFirstName("Neel");
 		bean.setLastName("Rawal");
 		bean.setLogin("nell@gmail.com");
@@ -18,6 +18,9 @@ public class TestUserModel {
 		UserModel model = new UserModel();
 		model.add(bean);
 
+		model.delete(13);
+		
+		
 	}
 
 }
